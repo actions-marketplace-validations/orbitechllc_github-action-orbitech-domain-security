@@ -1,0 +1,58 @@
+name: "Orbitech Domain Security Scanner"
+description: "Passive domain security scanner for SPF, DKIM, DMARC, DNSSEC, TLS certificates, HSTS, and HTTP security headers."
+author: "Orbitech LLC"
+branding:
+  icon: "globe"
+  color: "green"
+inputs:
+  api-key:
+    description: "Optional Orbitech API key from a repository secret. Leave empty to use the free trial (requires id-token: write)."
+    required: false
+    default: ""
+  domain:
+    description: "Public bare domain to check, such as example.com. Each check uses 1 credit."
+    required: true
+  domain-min-score:
+    description: "Fail if the domain security score is below this value (0 to 100). Leave empty to disable."
+    required: false
+    default: ""
+  github-token:
+    description: "Workflow token used to read from and report to this GitHub repository. Never sent to Orbitech."
+    required: false
+    default: "${{ github.token }}"
+  upload-sarif:
+    description: "Upload findings to GitHub code scanning. Requires security-events: write. A SARIF file is generated even when this is false."
+    required: false
+    default: "false"
+  report-location:
+    description: "Workspace file to attach code scanning findings and annotations to. Defaults to a relevant dependency file or README."
+    required: false
+    default: ""
+  pr-comment:
+    description: "Create or update one pull request comment with the results. Requires pull-requests: write."
+    required: false
+    default: "false"
+  comment-id:
+    description: "Optional identifier to keep separate pull request comments when using this action more than once."
+    required: false
+    default: "default"
+outputs:
+  domain-score:
+    description: "Domain security score from 0 to 100."
+  domain-grade:
+    description: "Domain security grade."
+  domain-risk:
+    description: "Domain risk tier."
+  threshold-exceeded:
+    description: "true if any configured threshold was exceeded; otherwise false."
+  report-path:
+    description: "Path to a temporary JSON file containing the full reports."
+  sarif-path:
+    description: "Path to a temporary SARIF 2.1.0 file for GitHub code scanning."
+  sarif-upload-id:
+    description: "GitHub code scanning upload ID, when SARIF upload is enabled and accepted."
+  trial-remaining:
+    description: "Free trial checks remaining, updated after checks when the API reports the remaining amount."
+runs:
+  using: "node24"
+  main: "index.js"

@@ -1,0 +1,164 @@
+{
+  "sbom": {
+    "verdict": "FAIL",
+    "evaluatedAt": "2026-12-29T03:29:33.586Z",
+    "dataSource": "OSV (osv.dev) — CC-BY 4.0",
+    "metadata": {
+      "format": "cyclonedx",
+      "specVersion": "1.5",
+      "authors": [],
+      "tools": []
+    },
+    "executiveSummary": {
+      "verdict": "FAIL",
+      "totalComponents": 1,
+      "licenseVerdict": "PASS",
+      "cveVerdict": "FAIL",
+      "ntiaScore": 45,
+      "ntiaTier": "NON_COMPLIANT",
+      "criticalCves": 0,
+      "highCves": 1,
+      "licenseViolations": 0,
+      "licenseWarnings": 0,
+      "reasons": [
+        "Found 1 HIGH vulnerabilities (max allowed: 0)",
+        "NTIA completeness score is low (45/100 — NON_COMPLIANT)"
+      ]
+    },
+    "cves": {
+      "dataSource": "OSV (osv.dev) — CC-BY 4.0",
+      "queriedPackages": 1,
+      "cacheHits": 0,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-r5fr-rjxr-66jc",
+          "aliases": [
+            "CVE-2026-4800"
+          ],
+          "componentId": "pkg:npm/lodash@4.17.21",
+          "componentName": "lodash",
+          "componentVersion": "4.17.21",
+          "purl": "pkg:npm/lodash@4.17.21",
+          "severity": "HIGH",
+          "cvssScore": 8.1,
+          "cvssVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+          "fixedVersions": [
+            "4.18.0"
+          ],
+          "published": "2026-04-01T23:51:12Z",
+          "modified": "2026-10-17T02:56:15.633068434Z"
+        },
+        {
+          "id": "GHSA-xxjr-mmjv-4gpg",
+          "aliases": [
+            "CVE-2025-13465"
+          ],
+          "componentId": "pkg:npm/lodash@4.17.21",
+          "componentName": "lodash",
+          "componentVersion": "4.17.21",
+          "purl": "pkg:npm/lodash@4.17.21",
+          "severity": "MEDIUM",
+          "cvssScore": 6.5,
+          "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+          "fixedVersions": [
+            "4.17.23",
+            "4.18.0"
+          ],
+          "published": "2026-01-21T23:01:22Z",
+          "modified": "2026-11-04T03:15:10.832238351Z"
+        }
+      ],
+      "summary": {
+        "total": 2,
+        "critical": 0,
+        "high": 1,
+        "medium": 1,
+        "low": 0,
+        "unknown": 0,
+        "affectedComponents": 1
+      },
+      "warnings": []
+    },
+    "ntia": {
+      "score": 45,
+      "maxScore": 100,
+      "complianceTier": "NON_COMPLIANT",
+      "verdict": "FAIL",
+      "totalComponents": 1,
+      "missingFields": [
+        "Supplier Name missing on 1 of 1 components (e.g. lodash)",
+        "Dependency Relationships graph is missing (NTIA requires top-level and transitive relationships)",
+        "Author of SBOM Data (metadata.authors / creationInfo.creators) is missing",
+        "Timestamp (metadata.timestamp / creationInfo.created) is missing or invalid"
+      ]
+    },
+    "parseWarnings": []
+  },
+  "domain": {
+    "domain": "example.com",
+    "assessedAt": "2026-12-29T03:29:33.293Z",
+    "cached": false,
+    "passiveChecksOnly": true,
+    "overallScore": 54,
+    "grade": "D",
+    "riskTier": "ELEVATED",
+    "pillars": {
+      "emailAuth": {
+        "category": "email_auth",
+        "label": "Email Authentication & Anti-Spoofing",
+        "score": 23,
+        "maxScore": 25,
+        "percentage": 92
+      },
+      "tlsTransport": {
+        "category": "tls_transport",
+        "label": "TLS & Transport Security",
+        "score": 17,
+        "maxScore": 25,
+        "percentage": 68
+      },
+      "httpHeaders": {
+        "category": "http_headers",
+        "label": "HTTP Security Headers",
+        "score": 2,
+        "maxScore": 25,
+        "percentage": 8
+      },
+      "dnsInfrastructure": {
+        "category": "dns_infrastructure",
+        "label": "DNS Infrastructure & Hygiene",
+        "score": 10,
+        "maxScore": 15,
+        "percentage": 67
+      },
+      "securityGovernance": {
+        "category": "security_governance",
+        "label": "Security Governance & Public Hygiene",
+        "score": 2,
+        "maxScore": 10,
+        "percentage": 20
+      }
+    },
+    "remediations": [
+      {
+        "id": "HDR_CSP_MISSING",
+        "severity": "HIGH",
+        "category": "http_headers",
+        "issue": "Content-Security-Policy (CSP) header is missing.",
+        "recommendation": "Deploy a Content-Security-Policy restricting script-src, default-src, and frame-ancestors.",
+        "impactPoints": 8
+      },
+      {
+        "id": "TLS_HSTS_MISSING",
+        "severity": "MEDIUM",
+        "category": "tls_transport",
+        "issue": "Strict-Transport-Security (HSTS) header is missing.",
+        "recommendation": "Add 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload' on HTTPS responses.",
+        "impactPoints": 5
+      }
+    ],
+    "summary": "example.com scored 54/100 (Grade D, ELEVATED third-party risk) with 11 remediation item(s)."
+  }
+}
