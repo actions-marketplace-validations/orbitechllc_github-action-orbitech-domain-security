@@ -98,6 +98,8 @@ Replace `example.com` with your domain. To use the free trial instead, remove `a
 
 Without failure thresholds, findings are reported without failing the job. Invalid inputs and API errors always fail the job.
 
+**Incomplete checks:** If a required lookup can't finish, the API returns no score or grade and the Action stops with an error. This isn't a security finding. The check isn't counted against your prepaid credits or the free trial, and you can rerun it.
+
 ## Permissions
 
 | Use | Minimum job permissions |
